@@ -118,3 +118,34 @@
 - `docs/07-checklist-and-defense.md`
 
 Ориентируйтесь на эти документы как на техническое задание и справочник.
+
+## Готовое решение
+
+В репозитории добавлены:
+
+- `k8s/base` - базовые Kubernetes-манифесты для приложения, Postgres, MinIO, миграций и S3 CSI mount для `message-service`;
+- `k8s/overlays/dev` - dev overlay с namespace `messager-dev`, host `dev.messager.local`, тегами `latest` и минимальными ресурсами;
+- `k8s/overlays/prod` - prod overlay с namespace `messager-prod`, host `messager.example.com`, повышенными ресурсами, 2 репликами stateless-сервисов и фиксированными тегами `1.0.0`;
+- `argocd` - `AppProject` и Argo CD `Application` для dev/prod с `automated`, `prune` и `selfHeal`;
+- `docs/08-runbook-and-verification.md` - команды запуска и проверки;
+- `docs/09-dev-prod-differences.md` - отличия dev/prod.
+
+Минимальная проверка:
+
+```bash
+kustomize build k8s/overlays/dev
+kustomize build k8s/overlays/prod
+kubectl apply -k k8s/overlays/dev
+kubectl get pods -n messager-dev -o wide
+```
+
+GitOps-деплой:
+
+```bash
+kubectl create namespace argocd
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -k argocd
+kubectl get applications -n argocd
+```
+
+Перед реальным запуском в кластере должен быть установлен S3 CSI driver `ch.ctrox.csi.s3-driver`, а узлы должны иметь метки `workload=system`, `workload=app` и, для быстрых app-узлов, `disk=fast`.

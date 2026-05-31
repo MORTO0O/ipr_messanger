@@ -1,0 +1,58 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: messager-dev
+
+resources:
+  - ../../base
+
+commonLabels:
+  app.kubernetes.io/environment: dev
+
+images:
+  - name: mablinov2704/frontend
+    newTag: latest
+  - name: mablinov2704/bff
+    newTag: latest
+  - name: mablinov2704/user-service
+    newTag: latest
+  - name: mablinov2704/message-service
+    newTag: latest
+
+patches:
+  - target:
+      version: v1
+      kind: Namespace
+      name: messager
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: messager-dev
+  - target:
+      version: v1
+      kind: PersistentVolume
+      name: messager-uploads-s3-pv
+    patch: |-
+      - op: replace
+        path: /metadata/name
+        value: messager-dev-uploads-s3-pv
+      - op: replace
+        path: /spec/csi/volumeHandle
+        value: messager-dev-uploads
+      - op: replace
+        path: /spec/csi/nodePublishSecretRef/namespace
+        value: messager-dev
+      - op: replace
+        path: /spec/mountOptions/2
+        value: url=http://minio.messager-dev.svc.cluster.local:9000
+  - target:
+      version: v1
+      kind: PersistentVolumeClaim
+      name: message-uploads-pvc
+    patch: |-
+      - op: replace
+        path: /spec/volumeName
+        value: messager-dev-uploads-s3-pv
+  - path: patches/configmap.yaml
+  - path: patches/resources.yaml
+  - path: patches/ingress.yaml
