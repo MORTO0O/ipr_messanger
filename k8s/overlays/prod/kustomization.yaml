@@ -6,8 +6,11 @@ namespace: messager-prod
 resources:
   - ../../base
 
-commonLabels:
-  app.kubernetes.io/environment: prod
+labels:
+  - pairs:
+      app.kubernetes.io/environment: prod
+    includeSelectors: true
+    includeTemplates: true
 
 images:
   - name: mablinov2704/frontend

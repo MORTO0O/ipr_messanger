@@ -6,8 +6,11 @@ namespace: messager-dev
 resources:
   - ../../base
 
-commonLabels:
-  app.kubernetes.io/environment: dev
+labels:
+  - pairs:
+      app.kubernetes.io/environment: dev
+    includeSelectors: true
+    includeTemplates: true
 
 images:
   - name: mablinov2704/frontend

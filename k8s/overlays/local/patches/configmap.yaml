@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: messager-config
+data:
+  FRONTEND_BFF_URL: ""
+  FRONTEND_BFF_INTERNAL_URL: "http://bff:8080"

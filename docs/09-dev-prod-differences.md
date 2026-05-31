@@ -40,3 +40,11 @@ PVC в обоих окружениях называется `message-uploads-pvc
 - `postgres` и `minio`: hard node affinity `workload=system`.
 - `frontend`, `bff`, `user-service`: hard node affinity `workload=app`.
 - `message-service`: hard node affinity `workload=app` и preferred affinity `disk=fast`.
+
+## Local overlay
+
+Дополнительно есть `k8s/overlays/local` для Docker Desktop smoke-test. Он не является заменой dev/prod:
+
+- namespace: `messager-local`
+- `nodeAffinity` снят, чтобы все Pods могли стартовать на single-node cluster
+- S3 CSI PV заменён на `hostPath`, потому что внешний CSI driver в Docker Desktop по умолчанию не установлен

@@ -6,7 +6,7 @@ metadata:
 spec:
   project: messager
   source:
-    repoURL: https://github.com/tenzm/lab-k8s-messager.git
+    repoURL: https://github.com/MORTO0O/ipr_messanger.git
     targetRevision: main
     path: k8s/overlays/prod
   destination:

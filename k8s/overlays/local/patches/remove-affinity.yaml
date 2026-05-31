@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  template:
+    spec:
+      affinity: null
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bff
+spec:
+  template:
+    spec:
+      affinity: null
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: user-service
+spec:
+  template:
+    spec:
+      affinity: null
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: message-service
+spec:
+  template:
+    spec:
+      affinity: null
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+spec:
+  template:
+    spec:
+      affinity: null
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: minio
+spec:
+  template:
+    spec:
+      affinity: null
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate-users
+spec:
+  template:
+    spec:
+      affinity: null
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate-messages
+spec:
+  template:
+    spec:
+      affinity: null
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: minio-make-bucket
+spec:
+  template:
+    spec:
+      affinity: null

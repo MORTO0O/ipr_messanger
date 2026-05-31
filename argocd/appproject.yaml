@@ -6,11 +6,13 @@ metadata:
 spec:
   description: Messager laboratory GitOps project
   sourceRepos:
-    - https://github.com/tenzm/lab-k8s-messager.git
+    - https://github.com/MORTO0O/ipr_messanger.git
   destinations:
     - namespace: messager-dev
       server: https://kubernetes.default.svc
     - namespace: messager-prod
+      server: https://kubernetes.default.svc
+    - namespace: messager-local
       server: https://kubernetes.default.svc
   clusterResourceWhitelist:
     - group: ""

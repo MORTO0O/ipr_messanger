@@ -4,6 +4,7 @@
 
 - `k8s/base` с базовыми ресурсами приложения: `frontend`, `bff`, `user-service`, `message-service`, `postgres`, MinIO, Jobs миграций и S3 CSI PV/PVC для `/app/uploads`.
 - `k8s/overlays/dev` и `k8s/overlays/prod` для сборки окружений через Kustomize.
+- `k8s/overlays/local` для локального smoke-test в Docker Desktop на одной ноде.
 - `argocd` с `AppProject` и двумя `Application`: `messager-dev` и `messager-prod`.
 
 ## Что не установлено локально
@@ -44,6 +45,17 @@ kustomize build k8s/overlays/prod > /tmp/messager-prod.yaml
 ```
 
 Обе команды должны завершиться без ошибок.
+
+Для локальной проверки без отдельного S3 CSI driver:
+
+```bash
+kubectl kustomize k8s/overlays/local > /tmp/messager-local.yaml
+kubectl apply -k k8s/overlays/local
+kubectl get pods -n messager-local -o wide
+kubectl port-forward -n messager-local svc/frontend 8088:80
+```
+
+`local` overlay сохраняет состав приложения, но заменяет S3 CSI PV на `hostPath` и снимает `nodeAffinity`, потому что Docker Desktop обычно запускается как single-node cluster. Для сдачи используются `dev`/`prod`, где S3 CSI и affinity оставлены в полном виде.
 
 ## Ручной deploy без Argo CD
 

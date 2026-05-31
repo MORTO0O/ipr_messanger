@@ -3,8 +3,11 @@ kind: Kustomization
 
 namespace: messager
 
-commonLabels:
-  app.kubernetes.io/part-of: messager
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: messager
+    includeSelectors: true
+    includeTemplates: true
 
 resources:
   - namespace.yaml
